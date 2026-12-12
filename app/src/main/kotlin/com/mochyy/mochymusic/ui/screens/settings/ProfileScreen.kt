@@ -1478,12 +1478,6 @@ private fun UpdatePill(onClick: () -> Unit) {
 private fun DeveloperCard(onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val spreadState = animateFloatAsState(
-        targetValue = if (pressed) 1f else 0f,
-        animationSpec = spring(dampingRatio = 0.55f, stiffness = 420f),
-        label = "devCardSpread",
-    )
-    val face = 30.dp
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -1494,19 +1488,6 @@ private fun DeveloperCard(onClick: () -> Unit) {
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
-        // room for every face at rest, 42% of a face apart; pressed they fan out smoothly
-        Box(Modifier.size(width = face + face * 0.42f * (DevPeople.size - 1), height = face)) {
-            DevPeople.forEachIndexed { i, person ->
-                DevAvatar(
-                    person,
-                    Modifier
-                        .size(face)
-                        .graphicsLayer { translationX = i * face.toPx() * (0.42f + 0.32f * spreadState.value) }
-                        .border(1.5.dp, PageCard, CircleShape),
-                )
-            }
-        }
-        Spacer(Modifier.width(14.dp))
         Text(
             text = stringResource(R.string.profile_app_info_contributors),
             style = TextStyle(

@@ -105,18 +105,11 @@ private fun SupportSheetContent() {
 private fun SupportButtons(popup: PopupSheetState) {
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DonatePillButton(
-                text = stringResource(R.string.supplemental_support_donate),
-                onClick = { popup.showDonateSheet() },
-                modifier = Modifier.weight(1f),
-            )
-            DonatePillButton(
-                text = stringResource(R.string.supplemental_support_star),
-                onClick = { context.openUrl(GithubRepoUrl) },
-                modifier = Modifier.weight(1f),
-            )
-        }
+        DonatePillButton(
+            text = stringResource(R.string.supplemental_support_donate),
+            onClick = { popup.showDonateSheet() },
+            modifier = Modifier.fillMaxWidth(),
+        )
         DonatePillButton(
             text = stringResource(R.string.supplemental_support_dismiss),
             onClick = popup::dismiss,

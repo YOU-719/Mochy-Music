@@ -31,11 +31,15 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
-        applicationId = "com.mochy.mochymusic"
+        // sideload build: its own id so it installs next to the official mochy, never replacing it
+        applicationId = "com.mochy.mochymusic.mod"
         minSdk = 24
         targetSdk = 37
         versionCode = 81
         versionName = "10.2.1 build#1321"
+
+        // the self updater points at the official repo and would fight this build, so it is off
+        buildConfigField("Boolean", "UPDATER_ENABLED", "false")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

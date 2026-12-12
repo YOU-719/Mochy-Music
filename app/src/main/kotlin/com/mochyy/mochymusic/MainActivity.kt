@@ -518,7 +518,7 @@ class MainActivity : ComponentActivity() {
         val context = LocalContext.current
 
         LaunchedEffect(Unit) {
-            if (getAutoUpdateCheckSetting(context)) {
+            if (BuildConfig.UPDATER_ENABLED && getAutoUpdateCheckSetting(context)) {
 
                 delay(2000L)
                 // same cached lookup the version sheet and home prompt use, this app's own releases, launch time only and nothing about updates runs in the background
